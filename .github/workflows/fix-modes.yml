@@ -1,0 +1,27 @@
+name: Fix exec bits
+
+# 临时工作流：网页上传不保留可执行位，这里用一次提交恢复
+# start.sh / start.command / scripts/install.sh / scripts/publish_github.sh 的可执行权限，
+# 随后把自己删除（GITHUB_TOKEN 推送不会再触发工作流）。
+on:
+  push:
+    paths:
+      - .github/workflows/fix-modes.yml
+
+permissions:
+  contents: write
+
+jobs:
+  fix-modes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 恢复脚本可执行权限并移除临时工作流
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git update-index --chmod=+x start.sh start.command scripts/install.sh scripts/publish_github.sh
+          git rm -q .github/workflows/fix-modes.yml
+          git commit -m "chore: 恢复脚本可执行权限（start.sh / start.command / install.sh / publish_github.sh）"
+          git push origin HEAD:main
