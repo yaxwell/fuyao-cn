@@ -689,7 +689,14 @@ class TestServerExtras(unittest.TestCase):
                 b"POST /api/config HTTP/1.0\r\nHost: 127.0.0.1\r\n"
                 b"Content-Type: application/json\r\nContent-Length: 999999999\r\n\r\n"
             )
-            raw = conn.recv(4096)
+            # HTTP/1.0 响应后服务端会关闭连接；必须读到 EOF，单次 recv 可能只拿到响应头（CI 上曾偶发）。
+            chunks = []
+            while True:
+                part = conn.recv(4096)
+                if not part:
+                    break
+                chunks.append(part)
+            raw = b"".join(chunks)
         finally:
             conn.close()
         head, _, body = raw.partition(b"\r\n\r\n")

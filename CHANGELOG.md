@@ -46,10 +46,19 @@
 - 新增 `tests/test_branding_ui.py`（28 项）：SOCKS5 握手（无认证/用户名密码/失败/经代理 POST）、代理配置校验、
   STT 成功/上游失败/代理/超长输入、`/api/voice/stt` 400/200/502 状态码、HTTP 方法 405 + `Allow`、音色缓存与 `force` 刷新、配置校验与白名单、
   前端 DOM 契约（JS 引用元素全部存在、id 唯一、新控件齐全、无外部资源加载）、品牌引流信息、GitHub 文件齐备、打包输入清单。
-- 全量 **155 项** unittest 离线通过；Playwright 真实浏览器验证控制台：演示任务、八个页签、主题/字号即时生效并写入配置、刷新保持、
+- 全量 **156 项** unittest 离线通过（含发布后新增的 1 项 Windows 路径回归测试）；Playwright 真实浏览器验证控制台：演示任务、八个页签、主题/字号即时生效并写入配置、刷新保持、
   零外部网络请求、零控制台错误、手机宽度无横向溢出。
 - 盲测：解压 ZIP 到全新目录后重跑 HTTP 盲测（70 项）、令牌盲测（21 项）、新增功能盲测（37 项）、Playwright 浏览器验证（17 项）
   与 CLI 子命令（version/demo/doctor/parse/ping/history/run），全部通过。
+
+### 发布后 CI 修复（2026-12-26）
+
+- **Windows 中文应用匹配**：`_find_desktop_entry` 读取 `XDG_DATA_DIRS` 时改为按 `os.pathsep` 切分（POSIX 为 `:`、Windows 为 `;`），
+  修复 Windows 下盘符路径（`C:\...`）被冒号截断、`微信` 等中文 `.desktop` 条目匹配不到的问题；
+  新增回归测试 `test_desktop_entry_xdg_dirs_split_uses_pathsep`（现共 156 项）。
+- **超大请求体 413 测试去抖动**：改为读取到连接关闭（HTTP/1.0 响应后服务端会关闭连接），不再假设单次 `recv` 能同时拿到响应头与响应体。
+- **可执行位与 CI 矩阵**：补齐 `start.sh` / `start.command` / `scripts/install.sh` / `scripts/publish_github.sh` 可执行权限；
+  Ubuntu 22.04 (Py3.8) / Ubuntu latest (Py3.10、3.12) / macOS 3.12 / Windows 3.12 与前端语法检查六项全部通过（156 项离线测试）。
 
 ---
 
@@ -73,7 +82,7 @@
 - **本地服务加固**：仅回环地址、Host/Origin 校验、目录穿越防护、CSP 等安全头、可选访问令牌。
 - **离线演示**：SVG 模拟桌面、演示模型、演示执行器，覆盖搜索/设置/发消息/滚动等任务。
 - **国产适配**：发行版识别、X11/Wayland 处理、剪贴板中文输入、国产芯片纯 Python 运行、离线字体栈。
-- **交付物**：README、四份文档、启动脚本（`start.sh` / `start.command` / `start.bat`）、安装脚本、示例配置、离线测试（现 155 项）、打包脚本。
+- **交付物**：README、四份文档、启动脚本（`start.sh` / `start.command` / `start.bat`）、安装脚本、示例配置、离线测试（现 156 项）、打包脚本。
 
 ### 增强（发布前迭代）
 

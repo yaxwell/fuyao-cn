@@ -109,7 +109,7 @@
 - 中文字体、中文输入法、中文语音、中文界面、中文错误信息、中文路径全链路适配；本地 OCR（可选 Tesseract）在关闭视觉时兜底。
 
 ### 4.12 GitHub 原生工程化
-- 纯标准库、可离线运行的 **155 项 unittest**；GitHub Actions CI 在 Ubuntu / macOS / Windows × Python 3.8–3.12 上跑测试与离线演示。
+- 纯标准库、可离线运行的 **156 项 unittest**；GitHub Actions CI 在 Ubuntu / macOS / Windows × Python 3.8–3.12 上跑测试与离线演示。
 - 附 `CONTRIBUTING.md`、`SECURITY.md`、Issue 模板、`.gitattributes` 与一键发布脚本 `scripts/publish_github.sh`。
 - `packaging/build_zip.py` 打包后自动解压、校验可执行位、跑测试与演示，并输出 `SHA256SUMS`。
 

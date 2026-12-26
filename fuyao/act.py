@@ -576,7 +576,8 @@ def _find_desktop_entry(name: str) -> Optional[str]:
         os.path.expanduser("~/.local/share/flatpak/exports/share/applications"),
         "/var/lib/snapd/desktop/applications",
     ]
-    for extra in os.environ.get("XDG_DATA_DIRS", "/usr/local/share:/usr/share").split(":"):
+    # 按 os.pathsep 切分（POSIX 为 ":"，Windows 为 ";"）：Windows 盘符路径自带冒号，硬编码 ":" 会把 C:\ 截断。
+    for extra in os.environ.get("XDG_DATA_DIRS", "/usr/local/share:/usr/share").split(os.pathsep):
         if extra.strip():
             roots.append(os.path.join(extra.strip(), "applications"))
     seen = set()

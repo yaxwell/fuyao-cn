@@ -40,7 +40,7 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: 语法检查
         run: python -m compileall -q fuyao tests packaging
-      - name: 离线测试（155 项）
+      - name: 离线测试（156 项）
         run: python -m unittest discover -s tests -v
       - name: 终端离线演示
         run: python -m fuyao demo

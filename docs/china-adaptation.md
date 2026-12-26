@@ -176,7 +176,7 @@ font-family: "PingFang SC", "HarmonyOS Sans SC", "MiSans",
 
 ```bash
 python3 -m fuyao demo          # 全链路离线
-python3 -m unittest discover -s tests   # 155 项离线测试
+python3 -m unittest discover -s tests   # 156 项离线测试
 ```
 
 ## 12. 安全与合规取向
@@ -197,7 +197,7 @@ python3 -m unittest discover -s tests   # 155 项离线测试
 [ ] python3 --version ≥ 3.8
 [ ] python3 -m fuyao doctor          截图/输入/权限/模型全部通过（可选能力除外）
 [ ] python3 -m fuyao demo            三个演示任务全部完成
-[ ] python3 -m unittest discover -s tests   155 项通过
+[ ] python3 -m unittest discover -s tests   156 项通过
 [ ] 控制台可打开，明暗主题正常，中文字体正常
 [ ] 演练模式：标注点位置与实际控件一致
 [ ] 陪驾模式：确认弹窗、倒计时、拒绝生效

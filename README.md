@@ -309,7 +309,7 @@ fuyao-cn/
 │   ├── util.py            # 路径、日志脱敏、原子写、命令执行
 │   ├── win_capture.ps1    # Windows 截图脚本
 │   └── web/               # 本地控制台（HTML/CSS/JS，无外部资源）
-├── tests/                 # 155 项 unittest（离线）
+├── tests/                 # 156 项 unittest（离线）
 ├── docs/                  # architecture / china-adaptation / security / manual，assets/ 控制台截图
 ├── config/config.example.json
 ├── scripts/install.sh     # 可选：注册 fuyao 命令与桌面入口（Linux）
@@ -347,7 +347,7 @@ fuyao-cn/
 
 ```bash
 python3 -m py_compile fuyao/*.py
-python3 -m unittest discover -s tests -v        # 155 项测试，全部离线
+python3 -m unittest discover -s tests -v        # 156 项测试，全部离线
 python3 -m fuyao demo                           # 终端演示
 python3 packaging/build_zip.py                  # 重新打包 dist/fuyao-cn-v1.0.0.zip
 ```

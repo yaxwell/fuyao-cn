@@ -14,6 +14,7 @@ import sys
 import tempfile
 import unittest
 import urllib.request
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -602,6 +603,34 @@ class TestMisc(unittest.TestCase):
                 self.assertEqual(_find_desktop_entry("微信"), str(apps / "com.tencent.wechat.desktop"))
                 self.assertIsNone(_find_desktop_entry("隐藏应用"))
                 self.assertIsNone(_find_desktop_entry("绝不存在XYZ"))
+            finally:
+                if old is None:
+                    os.environ.pop("XDG_DATA_DIRS", None)
+                else:
+                    os.environ["XDG_DATA_DIRS"] = old
+
+    def test_desktop_entry_xdg_dirs_split_uses_pathsep(self):
+        # Windows 盘符路径自带冒号（C:\...），XDG_DATA_DIRS 必须按 os.pathsep 切分，
+        # 不能硬编码 ":"，否则 Windows 下中文应用永远匹配不到（CI windows-latest 曾失败）。
+        from pathlib import Path
+
+        from fuyao import act
+
+        with tempfile.TemporaryDirectory() as tmp1, tempfile.TemporaryDirectory() as tmp2:
+            apps2 = Path(tmp2) / "applications"
+            apps2.mkdir()
+            (apps2 / "com.tencent.wechat.desktop").write_text(
+                "[Desktop Entry]\nName=WeChat\nName[zh_CN]=微信\nExec=/bin/true\nType=Application\n",
+                encoding="utf-8",
+            )
+            old = os.environ.get("XDG_DATA_DIRS")
+            os.environ["XDG_DATA_DIRS"] = ";".join([tmp1, tmp2])
+            try:
+                with mock.patch.object(act.os, "pathsep", ";"):
+                    self.assertEqual(
+                        act._find_desktop_entry("微信"),
+                        str(apps2 / "com.tencent.wechat.desktop"),
+                    )
             finally:
                 if old is None:
                     os.environ.pop("XDG_DATA_DIRS", None)
