@@ -1,0 +1,52 @@
+name: 🐞 缺陷报告
+description: 使用中遇到问题？请按模板填写，方便快速定位
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！提交前请确认没有粘贴 API Key、令牌或未脱敏的屏幕截图。
+        更多动态：官网 https://jishangtech.com · 公众号「技赏科技JsTech」
+  - type: textarea
+    id: what
+    attributes:
+      label: 问题描述
+      description: 发生了什么？你期望发生什么？
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 启动 python3 -m fuyao serve --demo
+        2. 在任务框输入「……」
+        3. 看到……
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 扶摇版本
+      placeholder: "python3 -m fuyao --version 的输出"
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 系统 / Python / 桌面环境
+      placeholder: "如：统信 UOS 20 · Python 3.10 · X11；或 macOS 14 · Python 3.12"
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: doctor 输出（已脱敏）
+      description: 请先运行 `python3 -m fuyao doctor`，粘贴相关段落
+      render: text
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志或报错（已脱敏）
+      render: text

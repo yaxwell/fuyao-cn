@@ -1,0 +1,37 @@
+name: 💡 功能建议
+description: 想要新能力或国产化适配建议？
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎提出建议。扶摇坚持「零第三方依赖」与「安全网关本地裁决」两条底线，请尽量围绕这两点展开。
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 使用场景
+      description: 你在什么场景下需要它？现在是怎么解决的？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望的方案
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 涉及模块
+      options:
+        - 截图 / 捕捉
+        - 输入 / 操作
+        - 模型供应商
+        - 语音（TTS / STT）
+        - 安全网关
+        - 控制台界面
+        - 国产系统 / 芯片适配
+        - 其他
+    validations:
+      required: true

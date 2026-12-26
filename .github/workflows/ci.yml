@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }} · ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            python: "3.8"
+          - os: ubuntu-latest
+            python: "3.10"
+          - os: ubuntu-latest
+            python: "3.12"
+          - os: macos-latest
+            python: "3.12"
+          - os: windows-latest
+            python: "3.12"
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONIOENCODING: "utf-8"
+      FUYAO_NO_KEYCHAIN: "1"
+      FUYAO_NO_BROWSER: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: 语法检查
+        run: python -m compileall -q fuyao tests packaging
+      - name: 离线测试（155 项）
+        run: python -m unittest discover -s tests -v
+      - name: 终端离线演示
+        run: python -m fuyao demo
+      - name: 打包并自检
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: python packaging/build_zip.py --out-dir dist
+      - name: 上传压缩包产物
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: fuyao-cn-v1.0.0
+          path: |
+            dist/fuyao-cn-v1.0.0.zip
+            dist/SHA256SUMS
+          if-no-files-found: error
+
+  frontend:
+    name: 前端语法检查
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: node --check app.js
+        run: node --check fuyao/web/app.js

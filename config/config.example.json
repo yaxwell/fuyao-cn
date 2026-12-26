@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "provider": {
+    "id": "deepseek",
+    "name": "DeepSeek",
+    "base_url": "https://api.deepseek.com/v1",
+    "model": "deepseek-chat",
+    "key_env": "DEEPSEEK_API_KEY",
+    "vision": false,
+    "temperature": 0.1,
+    "max_tokens": 900,
+    "timeout": 90,
+    "stream": true,
+    "headers": {}
+  },
+  "agent": {
+    "mode": "dry_run",
+    "max_steps": 12,
+    "max_actions": 30,
+    "actions_per_turn": 6,
+    "settle_ms": 500,
+    "confirm_timeout": 60,
+    "voice_reply": false,
+    "task_history": true
+  },
+  "capture": {
+    "display": 0,
+    "max_edge": 1280,
+    "quality": 82,
+    "format": "jpeg"
+  },
+  "voice": {
+    "stt_url": "",
+    "stt_model": "SenseVoiceSmall",
+    "stt_key_env": "",
+    "stt_language": "zh",
+    "tts": "system",
+    "tts_voice": ""
+  },
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8765,
+    "open_browser": true
+  },
+  "safety": {
+    "extra_risky_words": [],
+    "blocked_apps": [],
+    "require_confirm_for_all": false,
+    "confirm_sensitive_shortcuts": true
+  },
+  "ui": {
+    "theme": "auto",
+    "font_size": "normal",
+    "language": "zh-CN",
+    "onboarding_done": false
+  },
+  "privacy": {
+    "telemetry": false,
+    "store_screenshots": false
+  }
+}

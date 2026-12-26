@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# 运行数据（绝不入库）
+config.json
+secrets.json
+secrets/
+logs/
+tasks.jsonl
+*.zip
+
+# 系统/编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+.v2c/
+.video_agent/
